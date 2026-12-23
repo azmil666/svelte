@@ -87,6 +87,8 @@ if (typeof HTMLElement === 'function') {
 					unsub();
 					this.$$l_u.delete(listener);
 				}
+			} else if (this.$$l[type]) {
+				this.$$l[type] = this.$$l[type].filter((fn) => fn !== listener);
 			}
 		}
 
